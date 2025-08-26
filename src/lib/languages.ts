@@ -5,4 +5,7 @@ export const languages = [
   { name: 'German', code: 'de-DE' },
   { name: 'Italian', code: 'it-IT' },
   { name: 'Japanese', code: 'ja-JP' },
+  { name: 'English', code: 'en-US' },
+  { name: 'Hindi', code: 'hi-IN' },
+  { name: 'Bengali', code: 'bn-IN' },
 ];
