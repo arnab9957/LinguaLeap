@@ -6,9 +6,10 @@ import { BookOpen, Layers, MessageCircle } from 'lucide-react';
 import { StoryGenerator } from '@/components/story-generator';
 import { Flashcards } from '@/components/flashcards';
 import { LanguagePartner } from '@/components/language-partner';
-import { EiffelTowerIcon, BaguetteIcon } from '@/components/icons';
+import { EiffelTowerIcon } from '@/components/icons';
 import { LanguageProvider } from '@/contexts/language-context';
 import { LanguageSelector } from '@/components/language-selector';
+import { ModeToggle } from '@/components/mode-toggle';
 
 export default function Home() {
   return (
@@ -17,13 +18,13 @@ export default function Home() {
         <header className="flex items-center justify-between border-b px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <EiffelTowerIcon className="h-8 w-8 text-primary" />
-            <h1 className="text-2xl font-bold font-headline text-accent">
+            <h1 className="text-2xl font-bold font-headline text-accent-foreground">
               LinguaLeap
             </h1>
           </div>
           <div className="flex items-center gap-4">
             <LanguageSelector />
-            <BaguetteIcon className="h-8 w-8 text-primary" />
+            <ModeToggle />
           </div>
         </header>
         <main className="flex-1 p-4 md:p-6">
