@@ -68,7 +68,7 @@
   }
 
   .dark .bg-card, .dark .bg-popover, .dark .bg-primary, .dark .bg-secondary, .dark .bg-muted, .dark .bg-accent, .dark .bg-destructive, .dark .border {
-      background-color: hsla(var(--background), 0.8);
+      background-color: hsla(var(--background), 0.9);
       backdrop-filter: blur(10px);
   }
 }
