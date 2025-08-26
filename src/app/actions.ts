@@ -2,21 +2,21 @@
 'use server';
 
 import {
-  generateFrenchStory,
-  GenerateFrenchStoryInput,
-  GenerateFrenchStoryOutput,
-} from '@/ai/flows/generate-french-story';
+  generateStory,
+  GenerateStoryInput,
+  GenerateStoryOutput,
+} from '@/ai/flows/generate-story';
 import {
-  frenchLanguagePartner,
-  FrenchLanguagePartnerInput,
-  FrenchLanguagePartnerOutput,
-} from '@/ai/flows/french-language-partner';
+  languagePartner,
+  LanguagePartnerInput,
+  LanguagePartnerOutput,
+} from '@/ai/flows/language-partner';
 
 export async function generateStoryAction(
-  input: GenerateFrenchStoryInput
-): Promise<{ success: true; data: GenerateFrenchStoryOutput } | { success: false; error: string }> {
+  input: GenerateStoryInput
+): Promise<{ success: true; data: GenerateStoryOutput } | { success: false; error: string }> {
   try {
-    const result = await generateFrenchStory(input);
+    const result = await generateStory(input);
     return { success: true, data: result };
   } catch (error) {
     console.error('Error generating story:', error);
@@ -25,10 +25,10 @@ export async function generateStoryAction(
 }
 
 export async function languagePartnerAction(
-  input: FrenchLanguagePartnerInput
-): Promise<{ success: true; data: FrenchLanguagePartnerOutput } | { success: false; error: string }> {
+  input: LanguagePartnerInput
+): Promise<{ success: true; data: LanguagePartnerOutput } | { success: false; error: string }> {
   try {
-    const result = await frenchLanguagePartner(input);
+    const result = await languagePartner(input);
     return { success: true, data: result };
   } catch (error) {
     console.error('Error with language partner:', error);

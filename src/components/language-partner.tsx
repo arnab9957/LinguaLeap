@@ -11,6 +11,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useLanguage } from '@/contexts/language-context';
 
 interface Message {
   role: 'user' | 'ai';
@@ -18,16 +19,21 @@ interface Message {
 }
 
 export function LanguagePartner() {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: 'ai',
-      content: "Bonjour! Let's practice French. Ask me anything or start a conversation.",
-    },
-  ]);
+  const { language } = useLanguage();
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    setMessages([
+      {
+        role: 'ai',
+        content: `Bonjour! Let's practice ${language}. Ask me anything or start a conversation.`,
+      },
+    ]);
+  }, [language]);
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -47,7 +53,7 @@ export function LanguagePartner() {
     setInput('');
     setIsLoading(true);
 
-    const result = await languagePartnerAction({ userInput: input });
+    const result = await languagePartnerAction({ userInput: input, language });
 
     if (result.success) {
       const newAiMessage: Message = { role: 'ai', content: result.data.response };
@@ -116,7 +122,7 @@ export function LanguagePartner() {
         <form onSubmit={handleSubmit} className="flex w-full items-center space-x-2">
           <Input
             id="message"
-            placeholder="Type your message in French or English..."
+            placeholder={`Type your message in ${language} or English...`}
             className="flex-1"
             autoComplete="off"
             value={input}

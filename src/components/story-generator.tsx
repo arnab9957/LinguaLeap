@@ -13,6 +13,8 @@ import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Loader2, Book, Volume2, Languages } from 'lucide-react';
 import { Skeleton } from './ui/skeleton';
+import { useLanguage } from '@/contexts/language-context';
+import { languages } from '@/lib/languages';
 
 const FormSchema = z.object({
   topic: z.string().min(2, {
@@ -23,7 +25,7 @@ const FormSchema = z.object({
 type FormValues = z.infer<typeof FormSchema>;
 
 type StoryResult = {
-  frenchStory: string;
+  story: string;
   englishTranslation: string;
 };
 
@@ -33,6 +35,7 @@ export function StoryGenerator() {
   const [showTranslation, setShowTranslation] = useState(false);
   const [isClient, setIsClient] = useState(false);
   const { toast } = useToast();
+  const { language } = useLanguage();
 
   useEffect(() => {
     setIsClient(true);
@@ -41,7 +44,7 @@ export function StoryGenerator() {
   const form = useForm<FormValues>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      topic: 'a cat in Paris',
+      topic: `a cat in Paris`,
     },
   });
 
@@ -49,7 +52,7 @@ export function StoryGenerator() {
     setIsLoading(true);
     setResult(null);
     setShowTranslation(false);
-    const actionResult = await generateStoryAction(data);
+    const actionResult = await generateStoryAction({ topic: data.topic, language });
     if (actionResult.success) {
       setResult(actionResult.data);
     } else {
@@ -64,8 +67,9 @@ export function StoryGenerator() {
 
   const handleSpeak = () => {
     if (result && 'speechSynthesis' in window) {
-      const utterance = new SpeechSynthesisUtterance(result.frenchStory);
-      utterance.lang = 'fr-FR';
+      const langCode = languages.find(l => l.name === language)?.code || 'en-US';
+      const utterance = new SpeechSynthesisUtterance(result.story);
+      utterance.lang = langCode;
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utterance);
     } else {
@@ -81,8 +85,8 @@ export function StoryGenerator() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Create a French Story</CardTitle>
-          <CardDescription>Enter a topic, and our AI will write a short story for you in simple French.</CardDescription>
+          <CardTitle>Create a {language} Story</CardTitle>
+          <CardDescription>Enter a topic, and our AI will write a short story for you in simple {language}.</CardDescription>
         </CardHeader>
         <CardContent>
           {isClient ? (
@@ -154,7 +158,7 @@ export function StoryGenerator() {
             </div>
           </CardHeader>
           <CardContent>
-            <p className="text-lg leading-relaxed text-foreground/90">{result.frenchStory}</p>
+            <p className="text-lg leading-relaxed text-foreground/90">{result.story}</p>
           </CardContent>
           {showTranslation && (
              <CardFooter className="flex-col items-start gap-2 border-t pt-4">
