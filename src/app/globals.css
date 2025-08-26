@@ -57,4 +57,18 @@
   body {
     @apply bg-background text-foreground;
   }
+  .dark body {
+    @apply bg-gradient-to-r from-indigo-900 via-purple-900 to-red-900;
+    background-size: 200% 200%;
+    animation: gradient-bg 20s ease infinite;
+  }
+
+  .dark .bg-background {
+    background-color: transparent;
+  }
+
+  .dark .bg-card, .dark .bg-popover, .dark .bg-primary, .dark .bg-secondary, .dark .bg-muted, .dark .bg-accent, .dark .bg-destructive, .dark .border {
+      background-color: hsla(var(--background), 0.8);
+      backdrop-filter: blur(10px);
+  }
 }
