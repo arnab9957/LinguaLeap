@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -31,7 +31,12 @@ export function StoryGenerator() {
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<StoryResult | null>(null);
   const [showTranslation, setShowTranslation] = useState(false);
+  const [isClient, setIsClient] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(FormSchema),
@@ -80,36 +85,43 @@ export function StoryGenerator() {
           <CardDescription>Enter a topic, and our AI will write a short story for you in simple French.</CardDescription>
         </CardHeader>
         <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <FormField
-                control={form.control}
-                name="topic"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Story Topic</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g., a friendly ghost, a trip to the market" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <Button type="submit" disabled={isLoading} className="w-full sm:w-auto">
-                {isLoading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Generating...
-                  </>
-                ) : (
-                  <>
-                    <Book className="mr-2 h-4 w-4" />
-                    Generate Story
-                  </>
-                )}
-              </Button>
-            </form>
-          </Form>
+          {isClient ? (
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="topic"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Story Topic</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., a friendly ghost, a trip to the market" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button type="submit" disabled={isLoading} className="w-full sm:w-auto">
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Generating...
+                    </>
+                  ) : (
+                    <>
+                      <Book className="mr-2 h-4 w-4" />
+                      Generate Story
+                    </>
+                  )}
+                </Button>
+              </form>
+            </Form>
+          ) : (
+             <div className="space-y-4">
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-32" />
+              </div>
+          )}
         </CardContent>
       </Card>
 
